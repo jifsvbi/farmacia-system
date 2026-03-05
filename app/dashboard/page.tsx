@@ -1,8 +1,10 @@
 "use client";
 
+import { Bar } from "react-chartjs-2";
 import { useEffect, useState } from "react";
 
 export default function Dashboard() {
+
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
@@ -13,14 +15,26 @@ export default function Dashboard() {
 
   if (!data) return <p>Carregando...</p>;
 
-  return (
-    <div>
-      <h1>Dashboard do Gerente</h1>
+  const chartData = {
+    labels: ["Estoque Total", "Estoque Baixo"],
+    datasets: [
+      {
+        label: "Medicamentos",
+        data: [data.totalMedicamentos, data.estoqueBaixo]
+      }
+    ]
+  };
 
-      <p>Medicamento mais vendido: {data.medicamentoMaisSaiu}</p>
-      <p>Médico destaque: {data.medicoTop}</p>
-      <p>Funcionário destaque: {data.funcionarioTop}</p>
-      <p>UBS destaque: {data.ubsTop}</p>
+  return (
+    <div style={{ padding: 40 }}>
+
+      <h1>Dashboard Gerencial</h1>
+
+      <Bar data={chartData} />
+
+      <h3>Medicamento mais vendido:</h3>
+      <p>{data.medicamentoMaisSaiu}</p>
+
     </div>
   );
 }
